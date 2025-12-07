@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8"/>
+        <title> Stoper </title>
+    </head>
+    <body>
+        <h1>Stoper</h1>
+        <h3 id="time-display"> 0s </h3>
+        <button id="StartButton"> Start </button>
+        <button id="StopButton" disabled> Stop </button>
+        <button id="ResetButton"> Reset </button>
+    </body>
+    <script>
+        const displaytime = document.getElementById('time-display');
+        const StartButton = document.getElementById('StartButton');
+        const StopButton = document.getElementById('StopButton');
+        const ResetButton = document.getElementById('ResetButton');
+
+        let startTime = 0 //ustawiam sobie cos takiego do testow czy dziala - normalnie wiadomo ze to jest 0
+        let isRunning = false;
+        let time = 0;
+        let interval = null;
+
+        function formatTime(milliseconds){
+            const totalSeconds = Math.floor(milliseconds/1000);
+            const minutes = Math.floor(totalSeconds/60);
+            const seconds = totalSeconds % 60;
+            if (minutes > 0){
+                return `${minutes} min ${seconds} s`;
+            }
+            else{
+                return `${seconds} s`;
+            }
+        }
+        function UpdateDisplay(){
+            const CurrentTime = Date.now();
+            time = CurrentTime - startTime;
+            displaytime.textContent = formatTime(time);
+        }
+
+        function start(){
+            if (!isRunning){
+                isRunning=true;
+                startTime = Date.now() - time;
+                interval = setInterval(UpdateDisplay, 100);
+                StartButton.disabled = true;
+                StopButton.disabled = false;
+            }
+        }
+
+        function stop(){
+            clearInterval(interval);
+            isRunning=false;
+            StopButton.disabled=true;
+            StartButton.disabled=false;
+        }
+
+        function reset(){
+            stop();
+            time = 0;
+            displaytime.textContent= "0s";
+        }
+
+
+        StartButton.addEventListener('click', start);
+        StopButton.addEventListener('click', stop);
+        ResetButton.addEventListener('click', reset);
+        StopButton.disabled = true;
+        StartButton.removeEventListener();
+        StopButton.removeEventListener();
+        ResetButton.removeEventListener();
+    </script>
+</html>
