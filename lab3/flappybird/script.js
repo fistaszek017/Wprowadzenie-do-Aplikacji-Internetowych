@@ -23,6 +23,27 @@ bgImage.src = "assets/Flappy Bird/background-day.png";
 const baseImage = new Image();
 baseImage.src = "assets/Flappy Bird/base.png";
 
+const jeden = new Image();
+jeden.src = "assets/UI/Numbers/1.png";
+const dwa = new Image();
+dwa.src = "assets/UI/Numbers/2.png";
+const trzy = new Image();
+trzy.src = "assets/UI/Numbers/3.png";
+const cztery = new Image();
+cztery.src = "assets/UI/Numbers/4.png";
+const piec = new Image();
+piec.src = "assets/UI/Numbers/5.png";
+const szesc = new Image();
+szesc.src = "assets/UI/Numbers/6.png";
+const siedem = new Image();
+siedem.src = "assets/UI/Numbers/7.png";
+const osiem = new Image();
+osiem.src = "assets/UI/Numbers/8.png";
+const dziewiec = new Image();
+dziewiec.src = "assets/UI/Numbers/9.png";
+const zero = new Image();
+zero.src = "assets/UI/Numbers/0.png";
+
 
 //INICJALIZACJA
 
@@ -326,7 +347,32 @@ function drawBird() {
 }
 
 function drawScore() {
-    // TODO
+    const scorestring = score.toString();
+
+    const digitwidth = zero.width;
+    const digitheight = zero.height;
+
+    for (let i=0; i<scorestring.length; i++){
+        const digit = scorestring.charAt(i);
+        let digitImage;
+        switch(digit){
+            case '0': digitImage=zero; break;
+            case '1': digitImage=jeden; break;
+            case '2': digitImage=dwa; break;
+            case '3': digitImage=trzy; break;
+            case '4': digitImage=cztery; break;
+            case '5': digitImage=piec; break;
+            case '6': digitImage=szesc; break;
+            case '7': digitImage=siedem; break;
+            case '8': digitImage=osiem; break;
+            case '9': digitImage=dziewiec; break;
+            default: digitImage=zero;
+        }
+        const startX = (canvas.width - (scorestring.length * digitwidth)) / 2;
+        const x = startX + i*digitwidth;
+        const y = 50;
+        ctx.drawImage(digitImage, x, y, digitwidth, digitheight);
+    }
 }
 
 
