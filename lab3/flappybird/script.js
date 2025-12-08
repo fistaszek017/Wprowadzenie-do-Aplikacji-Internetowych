@@ -48,6 +48,7 @@ zero.src = "assets/UI/Numbers/0.png";
 //INICJALIZACJA
 
 window.onload = () => {
+    document.getElementById("gameoverscreen").style.display = "none";
     setupCanvas();
     loadBestScores();
     setupEventListeners();
@@ -57,7 +58,10 @@ window.onload = () => {
 
 // EKRANY
 function showStartScreen() {
-    // TODO: pokaż ekran startowy, ukryj game over
+    const startScreen = document.getElementById("startscreen");
+    if (!gameRunning) {
+        startScreen.style.display = "block";
+    }
 }
 
 function startGame() {
@@ -68,15 +72,33 @@ function startGame() {
 }
 
 function hideStartScreen() {
-    // jedyne co robi, to chowa ekran startowy
+    const startScreen = document.getElementById("startscreen");
+    if (gameRunning) {
+        startScreen.style.display = "none";
+    }
 }
 
 function showGameOverScreen() {
-    // TODO: wyświetl wynik i top 5
+    const gameOverScreen = document.getElementById("gameoverscreen");
+    const gameScore = document.getElementById("gamescore");
+    const bestScoresList = document.getElementById("bestscores");
+
+    gameScore.textContent = score;
+
+    loadBestScores();
+    renderBestScores();
+
+    gameOverScreen.style.display = "block";
 }
 
 function restartGame() {
-    // TODO: uruchom ponownie
+    const gameOverScreen = document.getElementById("gameoverscreen");
+
+    gameOverScreen.style.display = "none";
+
+    resetGame();
+    gameRunning = true;
+    startGameLoop();
 }
 
 
@@ -379,15 +401,37 @@ function drawScore() {
 // BEST SCORES
 
 function loadBestScores() {
-    // TODO
+    const stored = localStorage.getItem("flappy_best_scores");
+
+    if (!stored || stored.trim() === "") {
+        bestScores = [];
+        return;
+    }
+
+    bestScores = stored
+        .split(",")
+        .map(s => parseInt(s))
 }
 
 function saveBestScore(score) {
-    // TODO
+    loadBestScores(); // wczytaj dotychczasowe
+
+    bestScores.push(score);
+    bestScores.sort((a, b) => b - a);
+    bestScores = bestScores.slice(0, 5);  // tylko najlepsze 5
+
+    localStorage.setItem("flappy_best_scores", bestScores.join(","));
 }
 
 function renderBestScores() {
-    // TODO
+    const list = document.getElementById("bestscores");
+    list.innerHTML = "";
+
+    bestScores.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        list.appendChild(li);
+    });
 }
 
 
