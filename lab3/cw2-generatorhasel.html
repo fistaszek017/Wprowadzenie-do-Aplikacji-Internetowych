@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <title> generator haseł </title>
+    </head>
+    <body>
+        <h1> generator haseł </h1>
+        <h6> minimalna długość hasła: </h6>
+        <input type="text" name="minhaslo" id="minhaslo">
+        <h6> maksymalna długość hasła: </h6>
+        <input type="text" name="maxhaslo" id="maxhaslo">
+        <h6> Czy hasło ma zawierać wielkie litery? <input type="checkbox" id="wielkielitery"></h6>
+        <h6> Czy hasło ma zawierać znaki specjalne? <input type="checkbox" id="znakispecjalne"> </h6>
+        <button id="wygeneruj"> Wygeneruj hasło </button>
+    </body>
+    <script>
+        const wielkielitery = document.getElementById('wielkielitery');
+        const znakispecjalne = document.getElementById("znakispecjalne");
+        const minhaslo = document.getElementById('minhaslo');
+        const maxhaslo = document.getElementById('maxhaslo');
+        const button = document.getElementById('wygeneruj');
+        
+        function passwordsize(){
+            const minpwd = parseInt(minhaslo.value) || 8;
+            const maxpwd = parseInt(maxhaslo.value) || 16;
+            if (minpwd>maxpwd){
+                alert('Minimalna długość hasła jest większa niż maksymalna!');
+            }
+            return Math.floor((maxpwd-minpwd+1)*Math.random())+minpwd;  //Math.random generuje liczbę w zakresie (0,1);
+        }
+
+        function generatepassword(){
+            const length = passwordsize();
+            // Zbiory znaków
+            const lowercase = 'abcdefghijklmnopqrstuvwxyz';
+            const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const numbers = '0123456789';
+            const special = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            let characterset = lowercase + numbers;
+            if (wielkielitery.checked){
+                characterset = characterset + uppercase;
+            }
+            if (znakispecjalne.checked){
+                characterset = characterset + special;
+            }
+            const chsize = characterset.length;
+            //mechanizm generacji hasla
+            let password = '';
+            for (let i=0; i<length; i++){
+                const randomindex = Math.floor(Math.random()*chsize);
+                password += characterset[randomindex];
+            }
+            alert("Twoje hasło: " + password);
+        }
+        button.addEventListener('click', generatepassword);
+        //button.removeEventListener();
+    </script>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <title> Ćw 3 - dummy JSON </title>
+        <style>
+            table{
+                border-collapse: collapse;
+            }
+            th,td{
+                border: 1px solid black;
+            }
+        </style>
+    </head>
+    <body>
+        <h1> Ćw 3 - pobranie i wyświetlenie danych z API </h1>
+        <h3> filtruj według: <input type="text" name="filter" id="filter"></h3>
+        <h3> posortuj według <select id="select">
+            <option value="default"> Domyślnie </option>
+            <option value="up"> Rosnaco </option>
+            <option value="down"> Malejąco </option>
+            </select>
+        </h3>
+        <div id="jsonoutput"></div>
+    </body>
+    <script>
+        let firstnproducts =[];
+        let products = [];
+        fetch('https://dummyjson.com/products').then(response => response.json())
+        .then(data => {
+            products = data.products;
+            limit = 30; //dane zadania
+            firstnproducts = products.slice(0, limit);
+            renderTable(firstnproducts);
+        });
+
+        function renderTable(firstnproducts){
+            let html = `
+                <table>
+                    <tr>
+                        <th> Zdjęcie </th>
+                        <th> Tytuł </th>
+                        <th> Opis </th>
+                    </tr>
+            `;
+            firstnproducts.forEach(element => {
+                html += `
+                    <tr>
+                        <td> <img src="${element.images[0]}" style="height: 200px"> </td>
+                        <td> ${element.title} </td>
+                        <td> ${element.description} </td>
+                    </tr>
+
+                `;
+            });
+            html += `
+                </table>
+            `;
+            document.getElementById('jsonoutput').innerHTML = html;
+        }
+
+        //filtrowanie
+        document.getElementById('filter').addEventListener("input", function(){
+            const text = this.value.toLowerCase();
+            firstnproducts = products.slice(0,30).filter( p => 
+                p.title.toLowerCase().includes(text) || p.description.toLowerCase().includes(text)
+            );
+            applySort();
+        });
+        
+        document.getElementById("select").addEventListener("change", applySort);
+
+        function applySort(){
+            const mode = document.getElementById("select").value;
+            if (mode === "up") {
+                firstnproducts.sort((a, b) => a.title.localeCompare(b.title));
+            } else if (mode === "down") {
+                firstnproducts.sort((a, b) => b.title.localeCompare(a.title));
+            } else{
+                location.reload();
+            }
+
+            renderTable(firstnproducts);
+        }
+    </script>
+</html>
