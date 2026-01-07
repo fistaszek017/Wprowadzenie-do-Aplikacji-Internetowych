@@ -6,7 +6,7 @@ const Book = require("./models/book");
 
 app.use(express.json());
 
-const PORT = 3001; // tu ustawiasz port serwisu
+const PORT = 3001; //port
 
 app.get("/", (req, res) => {
   res.send("Serwis działa!");
